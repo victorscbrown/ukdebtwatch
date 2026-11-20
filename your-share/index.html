@@ -333,7 +333,7 @@
   <div class="intro">
     <p class="eyebrow">UK Debt Calculator</p>
     <h1>What is <em>your share</em> of the UK national debt?</h1>
-    <p>The national debt now stands at <span class="total" id="total-debt">£3 trillion</span> and rises by about £2,907 every second. Divided across the population, some of it is yours. Change the figures below to see how much.</p>
+    <p>The national debt now stands at <span class="total" id="total-debt">£3 trillion</span> and rises by about £5,124 every second. Divided across the population, some of it is yours. Change the figures below to see how much.</p>
   </div>
 
   <div class="calc">
@@ -376,9 +376,9 @@
         <div class="res-note">A thought experiment, not a real repayment plan: it assumes all your tax went on the debt and nothing else. <a href="#years-explained">What this means</a></div>
       </div>
       <div class="res">
-        <div class="res-lbl">Your share of September's interest</div>
+        <div class="res-lbl">Your share of October's interest</div>
         <div class="res-val" id="r-interest">£—</div>
-        <div class="res-note">One month · £10.9bn ÷ population</div>
+        <div class="res-note">One month · £11.2bn ÷ population</div>
         <a class="hook-link" href="/uk-debt-interest/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'calc_interest'})">Why the interest bill has nearly tripled →</a>
       </div>
       <div class="res">
@@ -432,7 +432,7 @@
 
       <div class="qa">
         <h3>Why does my share keep going up while I read?</h3>
-        <p>Because the debt does. At roughly £2,907 a second across 68.35 million people, each person's share grows by about a penny every four minutes — around <strong>£3.67 a day</strong>. That is not a gimmick; it is the arithmetic of the current rate of borrowing.</p>
+        <p>Because the debt does. At roughly £5,124 a second across 68.35 million people, each person's share grows by about a penny every two minutes — around <strong>£6.48 a day</strong>. That is not a gimmick; it is the arithmetic of the current rate of borrowing.</p>
       </div>
     </div>
   </section>
@@ -505,7 +505,7 @@
         {
           "@type": "Question",
           "name": "How fast does my share of the UK national debt grow?",
-          "acceptedAnswer": { "@type": "Answer", "text": "At roughly £2,907 a second across 68.35 million people, each person's share grows by about a penny every four minutes — around £3.67 a day." }
+          "acceptedAnswer": { "@type": "Answer", "text": "At roughly £5,124 a second across 68.35 million people, each person's share grows by about a penny every two minutes — around £6.48 a day." }
         }
       ]
     }
@@ -519,13 +519,13 @@
   /* ═══════════════════════════════════════════════════════════
      SHARED CONSTANTS — keep in sync with index.html and
      3-trillion/index.html at each monthly ONS release.
-     Source: ONS Public sector finances, UK: September 2026 (21 Oct 2026)
+     Source: ONS Public sector finances, UK: October 2026 (20 Nov 2026)
      ═══════════════════════════════════════════════════════════ */
-  const BASELINE_DATE   = new Date('2026-09-30T00:00:00Z');
-  const BASELINE_DEBT   = 3_005_000_000_000;
-  const PER_SECOND      = 2_907;
+  const BASELINE_DATE   = new Date('2026-10-31T00:00:00Z');
+  const BASELINE_DEBT   = 3_058_300_000_000;
+  const PER_SECOND      = 5_124;
   const UK_POP          = 68_350_000;
-  const MONTH_INTEREST  = 10_900_000_000;  // interest payable, September 2026
+  const MONTH_INTEREST  = 11_200_000_000;  // interest payable, October 2026
   const PENSION_AGE     = 67;
 
   /* UK income tax & NI, 2026/27 — England, Wales, NI.
