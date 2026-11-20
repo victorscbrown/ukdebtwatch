@@ -138,3 +138,7 @@ A data page with the latest official household debt figures. Every figure on it 
 | Insolvency Service, Individual insolvency statistics | monthly total and by type (E&W), 12-month rate per 10,000 adults, Scotland quarter, Northern Ireland month | around the 17th–20th of the month |
 
 When a source updates, change every place its figures appear: the six tiles, the "Latest figures" line, the section prose, the charts (bar widths are % of the largest value × 78), the arrears table, "What it means for households", "Next updates" and the sources list. The **Insight of the month** panel is rewritten once a month alongside the monthly report, from the newest figures, and names only groups that a source identifies as affected. Quote only figures read on the official release page; never estimate. Do not give advice: link people to /help/ and /debt-planner/.
+
+## Monthly report (/reports/, added 20 Nov 2026)
+
+UK Debt Watch Monthly is drafted each month after the ONS release, at `reports/YYYY-MM/index.html` (month of publication), and listed newest first on `reports/index.html` and the Articles hub, with both URLs in `sitemap.xml`. Each issue is a reading page: add it to `PAGES` in `_tools/reading.py`, run `python3 _tools/reading.py`, then `python3 _tools/chrome.py` (which highlights Articles in the menu for any `/reports/` path). The same month's insight replaces the **Insight of the month** panel on /household-debt/. Every figure names its source and date; provisional figures are labelled; no advice.

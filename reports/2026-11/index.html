@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Debt Watch Monthly: November 2026 | UK Debt Watch</title>
+  <meta name="description" content="UK public sector net debt was £3,058.3bn at the end of October 2026, 95.8% of GDP. Debt interest was £11.2bn, the highest October since records began in 1997 (cash terms), and Bank Rate rose to 4%. The month's figures, with sources." />
+  <link rel="canonical" href="https://ukdebtwatch.co.uk/reports/2026-11/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='bold' fill='%23f04550' text-anchor='middle'%3E£%3C/text%3E%3C/svg%3E" />
+  <meta property="og:title" content="UK Debt Watch Monthly: November 2026" />
+  <meta property="og:description" content="UK public sector net debt was £3,058.3bn at the end of October 2026, 95.8% of GDP. Debt interest was £11.2bn, the highest October since records began in 1997 (cash terms), and Bank Rate rose to 4%. The month's figures, with sources." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ukdebtwatch.co.uk/reports/2026-11/" />
+  <meta property="og:site_name" content="UK Debt Watch" />
+  <meta property="og:image" content="https://ukdebtwatch.co.uk/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-11-20" />
+  <meta property="article:modified_time" content="2026-11-20" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UK Debt Watch Monthly: November 2026" />
+  <meta name="twitter:description" content="UK public sector net debt was £3,058.3bn at the end of October 2026, 95.8% of GDP. Debt interest was £11.2bn, the highest October since records began in 1997 (cash terms), and Bank Rate rose to 4%. The month's figures, with sources." />
+  <meta name="twitter:site" content="@ukdebtwatch" />
+  <meta name="twitter:image" content="https://ukdebtwatch.co.uk/og-image.jpg" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- ── ANALYTICS · Google Analytics 4, loaded only after consent (udw-ga) ── -->
+  <script id="udw-ga">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    (function () {
+      var c = null;
+      try { c = localStorage.getItem('udw_consent'); } catch (e) {}
+      window.udwLoadGA = function () {
+        if (window.udwGALoaded) return;
+        window.udwGALoaded = true;
+        window['ga-disable-G-0KZHW8KQM0'] = false;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0KZHW8KQM0';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-0KZHW8KQM0');
+      };
+      if (c === 'granted') window.udwLoadGA();
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #f04550;
+      --amber:  #f4a261;
+      --teal:   #2ec4b6;
+      --gold:   #f0c040;
+      --ice:    #a8dadc;
+      --bg:     #0a0a0a;
+      --border: #272727;
+      --text:   #f5f2ee;
+      --muted:  #909090;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', 'Courier New', monospace;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* ── HEADER ──────────────────────────────────────────────── */
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 28px; border-bottom: 1px solid var(--border);
+      background: var(--bg); position: sticky; top: 0; z-index: 10;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .live-dot {
+      width: 9px; height: 9px; background: var(--red); border-radius: 50%;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{ opacity:1; transform:scale(1) } 50%{ opacity:.4; transform:scale(.85) } }
+    .header a.live-label {
+      font-size: 12px; letter-spacing: .22em; color: #aaa;
+      text-transform: uppercase; text-decoration: none;
+    }
+    .header a.live-label:hover { color: #fff; }
+    .header-right { font-size: 12px; color: #666; letter-spacing: .1em; }
+
+    /* ── STATUS BANNER ───────────────────────────────────────── */
+    .status {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 11px 28px; font-size: 12px; letter-spacing: .06em;
+      background: rgba(244,162,97,.08);
+      border-bottom: 1px solid rgba(244,162,97,.25);
+      color: var(--amber);
+    }
+    .status b { color: #ffd9b0; font-weight: 500; }
+
+    /* Confirmed state: the milestone is an official ONS statistic. */
+    .status.status-confirmed {
+      background: rgba(74,222,128,.08);
+      border-bottom: 1px solid rgba(74,222,128,.25);
+      color: #86efac;
+    }
+    .status.status-confirmed b { color: #d9fbe4; }
+
+    /* ── HERO ────────────────────────────────────────────────── */
+    .hero {
+      padding: 64px 24px 52px; text-align: center;
+      position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(230,57,70,.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      font-size: 12px; letter-spacing: .28em; text-transform: uppercase;
+      color: #888; margin-bottom: 20px;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(26px, 5.6vw, 52px);
+      font-weight: 800; line-height: 1.06; letter-spacing: -.01em;
+      max-width: 16ch; margin: 0 auto 26px; text-wrap: balance;
+    }
+    h1 em { font-style: normal; color: var(--red); }
+    .counter {
+      font-size: clamp(26px, 6.4vw, 68px); font-weight: 500;
+      color: var(--red); letter-spacing: -.03em; line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .over {
+      display: inline-block; margin-top: 20px; padding: 11px 24px;
+      background: rgba(240,69,80,.09); border: 1px solid rgba(240,69,80,.25);
+      border-radius: 2px; font-size: clamp(12px, 1.8vw, 14px); color: #ddd;
+    }
+    .over strong { color: var(--red); font-weight: 500; font-variant-numeric: tabular-nums; }
+    .crossed { margin-top: 18px; font-size: 12px; color: #8d8d8d; letter-spacing: .06em; }
+    .crossed strong { color: #ccc; font-weight: 400; }
+
+    /* ── STATS ───────────────────────────────────────────────── */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .stat-cell {
+      padding: 22px 24px; background: #0d0d0d;
+      border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .stat-cell::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; }
+    .stat-cell:nth-child(1)::before { background: var(--red); }
+    .stat-cell:nth-child(2)::before { background: var(--amber); }
+    .stat-cell:nth-child(3)::before { background: var(--gold); }
+    .stat-cell:nth-child(4)::before { background: var(--teal); }
+    .stat-lbl {
+      font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+      color: #999; margin-bottom: 8px;
+    }
+    .stat-val {
+      font-size: clamp(17px, 2.4vw, 22px); font-weight: 500; color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-note { font-size: 12px; color: #7d7d7d; margin-top: 5px; line-height: 1.4; }
+
+    /* ── ARTICLE ─────────────────────────────────────────────── */
+    article { max-width: 760px; margin: 0 auto; padding: 56px 28px 20px; }
+    article h2 {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: clamp(19px, 3vw, 26px); letter-spacing: .01em;
+      margin: 48px 0 16px; line-height: 1.2;
+    }
+    article h2:first-of-type { margin-top: 0; }
+    article p { font-size: 14.5px; line-height: 1.85; color: #b0b0b0; margin-bottom: 17px; }
+    article p strong { color: #f0f0f0; font-weight: 500; }
+    article p.stand {
+      font-size: clamp(15px, 2.2vw, 17px); color: #d8d8d8; line-height: 1.75;
+      border-left: 2px solid var(--red); padding-left: 20px; margin-bottom: 34px;
+    }
+    article a { color: var(--ice); text-decoration: underline; text-underline-offset: 2px; }
+    article a:hover { color: #fff; }
+
+    /* ── TIMELINE ────────────────────────────────────────────── */
+    .timeline { list-style: none; margin: 26px 0 10px; }
+    .timeline li {
+      display: grid; grid-template-columns: 118px 1fr; gap: 20px;
+      border-top: 1px solid var(--border); padding: 16px 0;
+    }
+    .timeline li:last-child { border-bottom: 1px solid var(--border); }
+    .timeline .t-when {
+      font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--amber); padding-top: 3px;
+    }
+    .timeline .t-what { font-size: 13.5px; color: #b0b0b0; line-height: 1.7; }
+    .timeline .t-what b { color: #fff; font-weight: 500; }
+    .timeline li.now .t-when { color: var(--red); }
+    @media (max-width: 540px) {
+      .timeline li { grid-template-columns: 1fr; gap: 5px; }
+    }
+
+    /* ── PULL FIGURE ─────────────────────────────────────────── */
+    .pull {
+      border: 1px solid var(--border); background: #0d0d0d;
+      padding: 26px 28px; margin: 30px 0; border-left: 3px solid var(--gold);
+    }
+    .pull .p-fig {
+      font-family: 'Syne', sans-serif; font-size: clamp(24px, 4.5vw, 36px);
+      font-weight: 800; color: var(--gold); line-height: 1; margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pull .p-txt { font-size: 13px; color: #a0a0a0; line-height: 1.7; }
+
+    /* ── FAQ ─────────────────────────────────────────────────── */
+    .qa { border-top: 1px solid var(--border); padding: 20px 0; }
+    .qa:last-of-type { border-bottom: 1px solid var(--border); }
+    .qa h3 { font-size: 14px; font-weight: 500; color: #fff; margin-bottom: 9px; line-height: 1.4; }
+    .qa p { font-size: 13.5px; line-height: 1.75; color: #a8a8a8; margin: 0; }
+
+
+    /* ── BACK LINK + FOOTER ──────────────────────────────────── */
+    .backlink { max-width: 760px; margin: 0 auto; padding: 34px 28px 8px; }
+    .backlink a {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ice); text-decoration: none;
+      border: 1px solid var(--border); padding: 13px 22px; border-radius: 2px;
+      transition: border-color .15s, color .15s;
+    }
+    .backlink a:hover { border-color: var(--ice); color: #fff; }
+
+    .footer {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+      padding: 14px 28px; border-top: 1px solid var(--border); background: #050505;
+      margin-top: 40px;
+    }
+    .footer span { font-size: 12px; color: #777; letter-spacing: .08em; }
+    .footer a { color: #8a8a8a; text-decoration: none; }
+    .footer a:hover { color: #ccc; text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .header-right { display: none; }
+      .hero { padding: 44px 18px 38px; }
+      .stat-cell { padding: 18px 16px; }
+      article { padding: 40px 18px 16px; }
+      .backlink { padding: 26px 18px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  
+    /* ── ARTICLE EXTRAS ─────────────────────────────────────── */
+    .byline { font-size: 12px; color: #8a8a8a; letter-spacing: .08em; margin-top: 4px; }
+    .byline b { color: #c8c8c8; font-weight: 400; }
+    .lede { font-size: clamp(14px, 2vw, 16px); color: #bdbdbd; max-width: 56ch; margin: 0 auto; line-height: 1.7; }
+    article h3 { font-size: 15px; font-weight: 500; color: #fff; margin: 30px 0 10px; }
+    article ul.list { margin: 4px 0 20px 0; padding-left: 0; list-style: none; }
+    article ul.list li { font-size: 14px; color: #b0b0b0; line-height: 1.8; padding-left: 18px; position: relative; margin-bottom: 6px; }
+    article ul.list li::before { content: '—'; position: absolute; left: 0; color: var(--red); }
+    article ul.list li strong { color: #f0f0f0; font-weight: 500; }
+
+    /* bar chart (pure HTML, scales on any screen) */
+    .chart { border: 1px solid var(--border); background: #0d0d0d; padding: 22px 22px 16px; margin: 28px 0; }
+    .chart-title { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #cfcfcf; margin-bottom: 4px; }
+    .chart-sub { font-size: 12px; color: #7d7d7d; margin-bottom: 18px; line-height: 1.5; }
+    .bar-row { display: grid; grid-template-columns: minmax(92px, 28%) 1fr; gap: 12px; align-items: center; margin-bottom: 9px; }
+    .bar-lbl { font-size: 12px; color: #c8c8c8; line-height: 1.3; }
+    .bar-track { position: relative; height: 22px; }
+    .bar { height: 100%; background: #3a3a3a; min-width: 2px; }
+    .bar.hi { background: var(--red); }
+    .bar.amber { background: var(--amber); }
+    .bar.teal { background: var(--teal); }
+    .bar.gold { background: var(--gold); }
+    .bar-val { position: absolute; top: 50%; transform: translateY(-50%); font-size: 12px; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 8px; }
+    .chart-src { font-size: 12px; color: #6f6f6f; margin-top: 12px; line-height: 1.5; }
+
+    /* data table → cards on phones */
+    .dtable { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 13px; }
+    .dtable caption { text-align: left; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #cfcfcf; padding-bottom: 10px; }
+    .dtable th { text-align: left; font-weight: 400; color: #8a8a8a; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--border); padding: 8px 10px; }
+    .dtable td { border-bottom: 1px solid #1c1c1c; padding: 10px; color: #c8c8c8; vertical-align: top; }
+    .dtable td.num, .dtable th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .dtable tr.uk td { color: #fff; background: rgba(240,69,80,.07); }
+    @media (max-width: 600px) {
+      .dtable thead { display: none; }
+      .dtable caption { display: block; width: 100%; }
+      .dtable, .dtable tbody, .dtable tr, .dtable td { display: block; width: 100%; }
+      .dtable tr { border: 1px solid var(--border); margin-bottom: 10px; padding: 6px 0; }
+      .dtable td { border: 0; padding: 5px 12px; display: flex; justify-content: space-between; gap: 12px; text-align: right; }
+      .dtable td::before { content: attr(data-label); color: #8a8a8a; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; text-align: left; }
+      .dtable td.num { text-align: right; }
+      .bar-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    .keypoints { border: 1px solid var(--border); border-left: 3px solid var(--teal); background: #0d0d0d; padding: 20px 24px; margin: 0 0 36px; }
+    .keypoints h2 { font-size: 13px !important; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px !important; font-family: 'DM Mono', monospace !important; font-weight: 500 !important; color: var(--teal); }
+    .keypoints ul { list-style: none; }
+    .keypoints li { font-size: 13.5px; color: #c4c4c4; line-height: 1.7; padding-left: 16px; position: relative; margin-bottom: 6px; }
+    .keypoints li::before { content: '·'; position: absolute; left: 2px; color: var(--teal); font-weight: 700; }
+
+    .sources { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 18px; }
+    .sources h2 { font-size: 13px !important; letter-spacing: .16em; text-transform: uppercase; font-family: 'DM Mono', monospace !important; font-weight: 500 !important; margin: 0 0 10px !important; }
+    .sources ol { padding-left: 20px; }
+    .sources li { font-size: 12px; color: #8f8f8f; line-height: 1.7; margin-bottom: 4px; word-break: break-word; }
+    .sources a { color: #9cc; }
+
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 40px 0 0; }
+    .related a { background: #0d0d0d; padding: 18px 20px; text-decoration: none; display: block; }
+    .related a:hover { background: #151515; }
+    .related .r-k { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #7f7f7f; }
+    .related .r-t { font-size: 14px; color: #f0f0f0; margin-top: 6px; line-height: 1.4; }
+    .header a.nav-link { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #aaa; text-decoration: none; }
+    .header a.nav-link:hover { color: #fff; }
+    .note { font-size: 12.5px !important; color: #8d8d8d !important; border-left: 2px solid #333; padding-left: 14px; }
+    .read-next { display: block; margin: 44px 0 0; padding: 24px 26px; border: 1px solid var(--border); border-left: 3px solid var(--red); background: #0f0f0f; text-decoration: none; }
+    .read-next:hover { background: #161616; }
+    .read-next .rn-k { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+    .read-next .rn-t { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(17px, 2.6vw, 21px); color: #fff; margin-top: 8px; line-height: 1.3; }
+    .read-next .rn-d { font-size: 13px; color: #a8a8a8; margin-top: 8px; line-height: 1.6; }
+</style>
+<style id="udw-reading">
+/* Reading theme (warm white) — generated by _tools/reading.py. Dark islands keep the data look. */
+:root{--bg:#f6f4f0;--panel:#fffdf9;--border:#d9d5cd;--text:#1c1c1c;--muted:#5c5c5c;--faint:#5c5c5c;--ice:#0e6f68;--gold:#a85a14;--amber:#a85a14;--teal:#0e6f68}
+html,body{background:#f6f4f0;color:#1c1c1c;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+body{display:flex;flex-direction:column;min-height:100vh}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:#0e6f68}
+/* dark islands: charts, figure panels, league tables */
+.chart,.lt-wrap,.facts{--bg:#0a0a0a;--panel:#0d0d0d;--border:#272727;--text:#f5f2ee;--muted:#a8a8a8;--faint:#a8a8a8;--ice:#7fd8cf;--gold:#f0c040;--amber:#f4a261;--teal:#2ec4b6;color:#f5f2ee;font-family:'DM Mono',ui-monospace,Menlo,monospace}
+.chart{background:#0d0d0d;border-color:#272727}
+.chart a,.lt-wrap a,.facts a{color:#7fd8cf}
+.chart-sub,.chart-src{color:#a8a8a8}
+
+/* page title block */
+.hero,.intro{background:transparent;border-bottom:0;text-align:left;max-width:776px;margin:0 auto;padding:56px 24px 8px;width:100%}
+.hero::before,.intro::before{display:none}
+.hero .eyebrow,.intro .eyebrow{font-family:'DM Mono',ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.2em;color:#b3262f;margin:0 0 16px}
+.hero h1,.intro h1,h1{font-family:'DM Sans',system-ui,sans-serif;font-weight:700;font-size:44px;line-height:1.12;letter-spacing:-.015em;color:#111;max-width:none;margin:0 0 20px;text-align:left}
+.hero h1 em,.intro h1 em{color:#b3262f}
+.lede,.intro p{font-size:20px;line-height:1.55;color:#3d3d3d;max-width:none;margin:0 0 16px;text-align:left}
+.intro p b{color:#111;font-weight:700}
+.byline{font-family:'DM Mono',ui-monospace,Menlo,monospace;font-size:13px;color:#5c5c5c;letter-spacing:.04em;border-bottom:1px solid #d9d5cd;padding-bottom:20px;margin-top:4px}
+.byline b{color:#1c1c1c;font-weight:500}
+.updated{flex-wrap:wrap;gap:4px 9px;background:#fffdf9;border-color:#d9d5cd;color:#3d3d3d;font-family:'DM Mono',ui-monospace,Menlo,monospace}
+
+/* article body */
+article{max-width:776px;padding:32px 24px 20px}
+article h2,.article h2,.prose h2,section > h2,.wrap h2{font-family:'DM Sans',sans-serif;font-weight:700;font-size:26px;line-height:1.25;letter-spacing:0;color:#111}
+article h3,.steps h3{font-family:'DM Sans',sans-serif;font-size:20px;font-weight:700;color:#111;line-height:1.3}
+article p,.article p,.steps p,.prose p,.article li,.steps li li,.prose li{font-size:18px;line-height:1.7;color:#262626}
+article p strong,.article p b,.steps p b,.article li b,.steps li b,.prose b,.prose strong{color:#111;font-weight:700}
+article p.stand{font-size:20px;line-height:1.6;color:#262626;border-left-color:#f04550}
+article a,.article a,.steps a,.faq a,.callout a,.prose a,.fact a,.small-table a,.help-note a,.disclaimer a,.table-note a{color:#0e6f68;text-decoration:underline;text-underline-offset:2px}
+article a:hover,.article a:hover,.prose a:hover,.faq a:hover{color:#0a4f4a}
+article ul.list li{font-size:18px;color:#262626}
+article ul.list li strong{color:#111;font-weight:700}
+article ul.list li::before{color:#b3262f}
+.keypoints{background:#fffdf9;border-color:#d9d5cd;border-left-color:#0e6f68}
+.keypoints h2{color:#0e6f68}
+.keypoints li{font-size:17px;color:#262626}
+.keypoints li::before{color:#0e6f68}
+.pull{background:#fffdf9;border-color:#d9d5cd;border-left:3px solid #f04550}
+.pull .p-fig{font-family:'DM Mono',ui-monospace,Menlo,monospace;font-weight:500;color:#b3262f}
+.pull .p-txt{font-size:16px;color:#3d3d3d}
+.note{color:#5c5c5c !important;border-left-color:#d9d5cd !important;font-size:15px !important}
+.qa{border-color:#d9d5cd}
+.qa h3{font-family:'DM Sans',sans-serif;font-size:18px;font-weight:700;color:#111}
+.qa p{font-size:17px;color:#3d3d3d}
+.sources{border-color:#d9d5cd}
+.sources h2{color:#111}
+.sources li{font-size:14px;color:#5c5c5c}
+.sources a{color:#0e6f68}
+.related{background:#d9d5cd;border-color:#d9d5cd}
+.related a,.hub-card{background:#fffdf9}
+.related a:hover,.hub-card:hover{background:#fff}
+.related .r-k,.hub-card .r-k,.read-next .rn-k{font-family:'DM Mono',ui-monospace,Menlo,monospace;color:#b3262f}
+.related .r-t{font-size:17px;font-weight:700;color:#111}
+.hub{background:#d9d5cd;border-color:#d9d5cd}
+.hub-card h2{font-family:'DM Sans',sans-serif !important;font-weight:700;font-size:20px;color:#111}
+.hub-card p{font-size:16px;color:#3d3d3d}
+.read-next{background:#fffdf9;border-color:#d9d5cd;border-left-color:#f04550}
+.read-next:hover{background:#fff}
+.read-next .rn-t{font-family:'DM Sans',sans-serif;font-weight:700;color:#111}
+.read-next .rn-d{font-size:16px;color:#3d3d3d}
+.backlink a{font-family:'DM Mono',ui-monospace,Menlo,monospace;color:#0e6f68;border-color:#d9d5cd;background:#fffdf9}
+.backlink a:hover{color:#0a4f4a;border-color:#0e6f68}
+.dtable{font-size:15px}
+.dtable caption{font-family:'DM Mono',ui-monospace,Menlo,monospace;color:#5c5c5c}
+.dtable th{font-family:'DM Mono',ui-monospace,Menlo,monospace;color:#5c5c5c;border-color:#d9d5cd}
+.dtable td{color:#262626;border-color:#e6e2da}
+.dtable td.num{font-family:'DM Mono',ui-monospace,Menlo,monospace}
+.dtable tr.uk td{color:#111;background:#fbebeb}
+
+/* help page */
+.wrap{width:100%}
+.callout{background:#fffdf9;border-color:#0e6f68}
+.callout p{font-size:17px;color:#262626}
+.callout b{color:#111;font-weight:700}
+.help-grid,.next{background:#d9d5cd;border-color:#d9d5cd}
+.help-grid a,.next a{background:#fffdf9;color:#1c1c1c}
+.help-grid a:hover,.next a:hover{background:#fff}
+.help-grid b,.next b{font-family:'DM Sans',sans-serif;font-size:17px;color:#111}
+.help-grid span,.next span{font-size:15px;color:#5c5c5c}
+.help-grid .go{font-family:'DM Mono',ui-monospace,Menlo,monospace;color:#0e6f68}
+.help-note,.disclaimer,.table-note,.sec-sub{font-size:14px;color:#5c5c5c}
+.disclaimer{border-color:#d9d5cd}
+.steps > li::before{border-color:#b3262f;color:#b3262f;font-family:'DM Mono',ui-monospace,Menlo,monospace}
+.steps > li:not(:last-child)::after{background:#d9d5cd}
+.warn{border-left-color:#a85a14}
+.faq details{border-color:#d9d5cd}
+.faq summary{font-size:17px;color:#111;font-weight:500}
+.faq summary::after{color:#b3262f}
+.faq p{font-size:17px;color:#3d3d3d}
+
+/* billionaires page */
+.fact{background:#0d0d0d}
+.small-table{border-color:#d9d5cd;background:#fffdf9;font-size:15px}
+.small-table th,.small-table td{color:#262626;border-color:#e6e2da}
+.small-table thead th{background:#f0ede7;color:#5c5c5c;font-family:'DM Mono',ui-monospace,Menlo,monospace}
+.small-table tbody th{color:#111;font-weight:700}
+.small-table .num{font-family:'DM Mono',ui-monospace,Menlo,monospace}
+.bar-lbl{color:#5c5c5c;font-family:'DM Mono',ui-monospace,Menlo,monospace}
+.chart .bar-lbl{color:#c8c8c8}
+.toggle{border-color:#bdb8ae}
+.toggle button{color:#3d3d3d;font-family:'DM Mono',ui-monospace,Menlo,monospace;min-height:40px}
+.toggle button + button{border-left-color:#bdb8ae}
+.toggle button[aria-pressed="true"]{background:#1c1c1c;color:#fff}
+.toggle button:hover{color:#111}
+.toggle button[aria-pressed="true"]:hover{color:#fff}
+
+@media (max-width:640px){
+ .hero,.intro{padding:36px 16px 4px}
+ .hero h1,.intro h1,h1{font-size:32px}
+ .lede,.intro p{font-size:18px}
+ article{padding:24px 16px 16px}
+ article p,.article p,.steps p,.prose p,.article li,.prose li,article ul.list li{font-size:17px}
+ article h2,.article h2,.prose h2,section > h2,.wrap h2{font-size:23px}
+ .dtable tr{border-color:#d9d5cd;background:#fffdf9}
+ .dtable td::before{color:#5c5c5c;font-family:'DM Mono',ui-monospace,Menlo,monospace}
+}
+@media (max-width:519px){.help-grid a:last-child:nth-child(odd){grid-column:1/-1}}
+</style>
+<style id="udw-chrome">
+/* UK Debt Watch shared chrome: header, footer, cookie choice. Generated by chrome.py */
+.udw-h{position:sticky;top:0;z-index:50;background:#0a0a0a;border-bottom:1px solid #272727;font-family:'DM Mono',ui-monospace,Menlo,monospace}
+.udw-h-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:0 24px;height:60px;box-sizing:border-box}
+.udw-brand{display:flex;align-items:center;gap:10px;color:#f5f2ee;text-decoration:none;font-size:13px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.udw-brand:hover{color:#fff}
+.udw-dot{width:10px;height:10px;border-radius:50%;background:#f04550;flex:none;animation:udw-pulse 1.2s ease-in-out infinite}
+@keyframes udw-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
+@media (prefers-reduced-motion:reduce){.udw-dot{animation:none}}
+.udw-status{font-size:12px;color:#a8a8a8;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.udw-nav{display:flex;gap:24px;margin-left:auto}
+.udw-nav a{color:#c8c8c8;text-decoration:none;font-size:13px;letter-spacing:.06em;padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.udw-nav a:hover{color:#fff}
+.udw-nav a[aria-current="page"]{color:#fff;border-bottom-color:#f04550}
+.udw-menu{display:none;margin:0 0 0 auto}
+.udw-menu summary{font-family:'DM Mono',ui-monospace,Menlo,monospace;list-style:none;cursor:pointer;color:#f5f2ee;font-size:13px;letter-spacing:.1em;text-transform:uppercase;min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.udw-menu summary::-webkit-details-marker{display:none}
+.udw-menu summary::after{content:"";width:14px;height:10px;background:linear-gradient(#f5f2ee,#f5f2ee) 0 0/100% 2px no-repeat,linear-gradient(#f5f2ee,#f5f2ee) 0 50%/100% 2px no-repeat,linear-gradient(#f5f2ee,#f5f2ee) 0 100%/100% 2px no-repeat}
+.udw-menu[open] summary::after{background:none;content:"\00d7";width:auto;height:auto;font-size:20px;line-height:1}
+.udw-drop{position:absolute;left:0;right:0;top:60px;background:#0a0a0a;border-bottom:1px solid #272727;display:flex;flex-direction:column;padding:4px 16px 12px}
+.udw-drop a{color:#f5f2ee;text-decoration:none;font-size:15px;letter-spacing:.04em;padding:12px 0;min-height:44px;box-sizing:border-box;border-bottom:1px solid #1e1e1e}
+.udw-drop a:last-child{border-bottom:0}
+.udw-drop a[aria-current="page"]{color:#f04550}
+.udw-h a:focus-visible,.udw-h summary:focus-visible,.udw-f a:focus-visible,.udw-f button:focus-visible,.udw-consent button:focus-visible,.udw-consent a:focus-visible{outline:2px solid #2ec4b6;outline-offset:2px}
+@media (max-width:900px){.udw-status{display:none}}
+@media (max-width:860px){.udw-nav{display:none}.udw-menu{display:block}.udw-h-in{padding:0 16px}}
+.udw-f{background:#0a0a0a;border-top:1px solid #272727;color:#a8a8a8;font-family:'DM Mono',ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.06em;line-height:1.7;margin-top:auto;padding:0}
+.udw-f-in{max-width:1200px;margin:0 auto;padding:28px 24px 32px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+.udw-f-note{color:#a8a8a8}
+.udw-f-note,.udw-f-note *{font-size:12px !important}
+.udw-f-note p{margin:0 0 8px}
+.udw-f-note span{display:block}
+.udw-f-note a,.udw-f-line a{color:#c8c8c8}
+.udw-f-nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.udw-f-nav a,.udw-f-nav button{color:#2ec4b6;text-decoration:none;font:inherit;letter-spacing:inherit;background:none;border:0;padding:6px 0;cursor:pointer}
+.udw-f-nav a:hover,.udw-f-nav button:hover{color:#fff;text-decoration:underline}
+.udw-f-line{margin:0;color:#8f8f8f}
+@media (max-width:860px){.udw-f-in{padding:24px 16px 28px}}
+.udw-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:720px;margin:0 auto;background:#111;border:1px solid #3a3a3a;color:#f5f2ee;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;font-family:'DM Mono',ui-monospace,Menlo,monospace;box-sizing:border-box}
+.udw-consent[hidden]{display:none}
+.udw-consent p{margin:0;flex:1 1 320px;font-size:13px;line-height:1.6;color:#e0ddd8}
+.udw-consent a{color:#2ec4b6}
+.udw-consent-btns{display:flex;gap:10px;flex-wrap:wrap}
+.udw-consent button{min-height:44px;padding:0 18px;border-radius:2px;font:500 13px 'DM Mono',ui-monospace,Menlo,monospace;letter-spacing:.04em;cursor:pointer;background:#2ec4b6;color:#0a0a0a;border:1px solid #2ec4b6}
+.udw-consent button:hover{background:#5fd6cb}
+@media print{.udw-h,.udw-f,.udw-consent{display:none !important}}
+</style>
+</head>
+<body>
+  <header class="udw-h">
+  <div class="udw-h-in">
+    <a class="udw-brand" href="/"><span class="udw-dot" aria-hidden="true"></span>UK Debt Watch</a>
+    <nav class="udw-nav" aria-label="Main"><a href="/">Live clock</a><a href="/household-debt/">Household debt</a><a href="/your-share/">Your share</a><a href="/debt-planner/">Debt planner</a><a href="/articles/" aria-current="page">Articles</a><a href="/help/">Help</a></nav>
+    <details class="udw-menu"><summary>Menu</summary><nav class="udw-drop" aria-label="Main"><a href="/">Live clock</a><a href="/household-debt/">Household debt</a><a href="/your-share/">Your share</a><a href="/debt-planner/">Debt planner</a><a href="/articles/" aria-current="page">Articles</a><a href="/help/">Help</a></nav></details>
+  </div>
+</header>
+
+  <main>
+  <section class="hero">
+    <div class="eyebrow">UK Debt Watch Monthly · November 2026</div>
+    <h1>UK Debt Watch Monthly: <em>November 2026</em></h1>
+    <p class="lede">Public sector net debt reached £3,058.3 billion at the end of October 2026, 95.8% of GDP, while the government's monthly interest bill was the highest for any October since monthly records began in 1997 (in cash terms), and the Bank of England raised Bank Rate to 4%.</p>
+    <p class="byline">By <b>UK Debt Watch</b> · Published 20 November 2026</p>
+  </section>
+
+  <article>
+
+    <aside class="keypoints" aria-label="Insight of the month">
+      <h2>Insight of the month</h2>
+      <ul>
+        <li><strong>Debt is getting more expensive to carry, for the government and for households.</strong></li>
+        <li><strong>Why it matters:</strong> central government debt interest payable was <strong>£11.2 billion</strong> in October 2026 (provisional), £2.8 billion more than a year earlier and the highest October since monthly records began in 1997 (ONS, 20 Nov 2026). On 5 November the Bank of England raised Bank Rate to <strong>4%</strong>, and its Monetary Policy Committee noted that benchmark two-year mortgage rates had risen by nearly 0.5 percentage points since the beginning of September.</li>
+        <li><strong>Who is most affected:</strong> on our reading, households taking out a new mortgage or remortgaging. The Bank of England says higher market rates have fed through to rates faced by some households and firms, and that the stance of policy would be experienced differently by different households and firms depending on their exposure to higher energy prices, technological change and interest rates (Monetary Policy Summary and minutes, 5 Nov 2026).</li>
+      </ul>
+    </aside>
+
+    <h2>The numbers</h2>
+<table class="dtable">
+<caption>The numbers · November 2026 issue</caption>
+<thead><tr><th scope="col">Figure</th><th scope="col" class="num">Latest</th><th scope="col">Change</th><th scope="col">Source</th><th scope="col">Date of figure</th></tr></thead>
+<tbody>
+<tr><td data-label="Figure">Public sector net debt (excluding public sector banks)</td><td class="num" data-label="Latest">£3,058.3bn</td><td data-label="Change">+£161.6bn on a year</td><td data-label="Source">ONS</td><td data-label="Date">End Oct 2026 (provisional)</td></tr>
+<tr><td data-label="Figure">Public sector net debt, % of GDP</td><td class="num" data-label="Latest">95.8%</td><td data-label="Change">+1.9 points on a year</td><td data-label="Source">ONS</td><td data-label="Date">End Oct 2026 (provisional)</td></tr>
+<tr><td data-label="Figure">Central government debt interest payable, one month</td><td class="num" data-label="Latest">£11.2bn</td><td data-label="Change">+£2.8bn (33.4%) on Oct 2025</td><td data-label="Source">ONS</td><td data-label="Date">Oct 2026 (provisional)</td></tr>
+<tr><td data-label="Figure">…of which inflation uplift on index-linked gilts (RPI)</td><td class="num" data-label="Latest">£4.2bn</td><td data-label="Change">Not stated by the ONS</td><td data-label="Source">ONS</td><td data-label="Date">Oct 2026 (provisional)</td></tr>
+<tr><td data-label="Figure">Public sector net borrowing, financial year to date</td><td class="num" data-label="Latest">£111.3bn</td><td data-label="Change">−£7.3bn (6.1%) on a year</td><td data-label="Source">ONS</td><td data-label="Date">Apr–Oct 2026 (provisional)</td></tr>
+<tr><td data-label="Figure">Bank Rate</td><td class="num" data-label="Latest">4%</td><td data-label="Change">+0.25 points, from 3.75%</td><td data-label="Source">Bank of England</td><td data-label="Date">Decision of 5 Nov 2026</td></tr>
+</tbody>
+</table>
+<p class="note">ONS figures for recent months are provisional and are revised as more data arrive. In this release the ONS revised net debt at the end of September 2026 up by £6.4 billion, to £3,011.4 billion (94.6% of GDP). Household borrowing, credit card borrowing and individual insolvencies join this table from the December 2026 issue, and mortgage arrears from January 2027.</p>
+
+    <h2>National debt</h2>
+    <p>The Office for National Statistics put public sector net debt excluding public sector banks at <strong>£3,058.3 billion at the end of October 2026</strong>, equivalent to <strong>95.8% of GDP</strong>. That is £161.6 billion more than a year earlier, and the ONS says debt as a share of the economy is at levels last seen in the early 1960s. The figure is provisional.</p>
+    <p>The public sector borrowed £17.0 billion in October 2026, £0.8 billion more than in October 2025. Over the financial year to date, April to October 2026, borrowing was £111.3 billion, £7.3 billion less than in the same period last year (ONS, 20 Nov 2026).</p>
+    <p>Central government debt interest payable was <strong>£11.2 billion in October 2026</strong>. Of that, £4.2 billion was the inflation-related uplift on index-linked gilts, which the ONS says mainly reflected the 0.6% rise in the Retail Prices Index between July and August 2026. The live estimate of where the debt stands today is on our <a href="/">debt clock</a>, and why the interest bill has grown is explained in <a href="/uk-debt-interest/">The interest bill</a>.</p>
+
+    <h2>What it means for households</h2>
+    <p>Government debt interest is paid out of public money. October's £11.2 billion is roughly £164 for every person in the UK in a single month (our calculation, using the ONS mid-year population estimate of 68.35 million used across this site).</p>
+    <p>The Bank of England raised Bank Rate by 0.25 percentage points to <strong>4%</strong> on 5 November 2026, by a vote of 8 to 1. The Bank explains that higher interest rates mean higher payments on many mortgages and loans. Its next decision is due on 17 December 2026.</p>
+    <p>In England and Wales, <strong>13,187</strong> people entered insolvency in October 2026, 25% more than in October 2025 and the third highest monthly number on record (seasonally adjusted). Over the 12 months to October, that was one adult in 352 (Insolvency Service, 17 Nov 2026). The latest figures on borrowing, rates, mortgage arrears and insolvencies are on our <a href="/household-debt/">household debt page</a>.</p>
+    <p>Anyone finding payments hard to keep up with can get free, confidential advice. Our <a href="/help/">help page</a> explains where to start, and the <a href="/debt-planner/">debt payoff planner</a> shows how long balances would take to clear. Nothing you enter is stored.</p>
+
+<a class="read-next" href="/household-debt/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'next_from_report'})"><div class="rn-k">Read next</div><div class="rn-t">UK household debt in numbers</div><div class="rn-d">Card and loan borrowing, what it costs, mortgage arrears and insolvencies, from official sources.</div></a>
+<section class="sources"><h2>Sources</h2><ol><li>ONS, Public sector finances, UK: October 2026, published 20 November 2026 — <a href="https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/bulletins/publicsectorfinances/october2026" target="_blank" rel="noopener">ons.gov.uk/…/publicsectorfinances/october2026</a></li><li>Bank of England, Monetary Policy Summary and minutes, November 2026, published 5 November 2026 — <a href="https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026" target="_blank" rel="noopener">bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026</a></li><li>Bank of England, Interest rates and Bank Rate — <a href="https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate" target="_blank" rel="noopener">bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate</a></li><li>Insolvency Service, Individual insolvency statistics, October 2026, published 17 November 2026 — <a href="https://www.gov.uk/government/statistics/individual-insolvencies-october-2026/commentary-individual-insolvency-statistics-october-2026" target="_blank" rel="noopener">gov.uk/…/commentary-individual-insolvency-statistics-october-2026</a></li></ol></section>
+<nav class="related" aria-label="More from UK Debt Watch"><a href="/reports/"><div class="r-k">Monthly reports</div><div class="r-t">All issues of UK Debt Watch Monthly</div></a><a href="/uk-debt-interest/"><div class="r-k">Cost</div><div class="r-t">The interest bill: £108.7bn a year just to carry the debt</div></a><a href="/3-trillion/"><div class="r-k">Milestone</div><div class="r-t">The UK national debt has passed £3 trillion</div></a></nav>
+  </article>
+
+  <div class="backlink" style="display:flex;gap:12px;flex-wrap:wrap;">
+    <a href="/">← Watch the live UK debt counter</a>
+    <a href="/reports/">All monthly reports →</a>
+    <a href="/household-debt/">Household debt →</a>
+  </div>
+  </main>
+
+  <footer class="udw-f">
+  <div class="udw-f-in">
+    <div class="udw-f-note"><span>INDEPENDENT ANALYSIS OF OFFICIAL DATA · <a href="/articles/">ARTICLES</a> · <a href="/">UKDEBTWATCH.CO.UK</a></span>
+    <span>GENERAL INFORMATION · NOT FINANCIAL ADVICE</span></div>
+    <nav class="udw-f-nav" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/about/#sources">Sources</a><a href="/articles/">Articles</a><a href="/help/">Help</a><button type="button" data-udw-consent-open>Cookie settings</button></nav>
+    <p class="udw-f-line">UK Debt Watch · Independent analysis of official data · Not financial advice</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ukdebtwatch.co.uk/reports/2026-11/#article",
+   "headline": "UK Debt Watch Monthly: November 2026",
+   "description": "UK public sector net debt was £3,058.3bn at the end of October 2026, 95.8% of GDP. Debt interest was £11.2bn, the highest October since records began in 1997 (cash terms), and Bank Rate rose to 4%. The month's figures, with sources.",
+   "url": "https://ukdebtwatch.co.uk/reports/2026-11/",
+   "mainEntityOfPage": "https://ukdebtwatch.co.uk/reports/2026-11/",
+   "datePublished": "2026-11-20",
+   "dateModified": "2026-11-20",
+   "image": "https://ukdebtwatch.co.uk/og-image.jpg",
+   "inLanguage": "en-GB",
+   "author": {
+    "@type": "Organization",
+    "name": "UK Debt Watch",
+    "url": "https://ukdebtwatch.co.uk/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "UK Debt Watch",
+    "url": "https://ukdebtwatch.co.uk/",
+    "logo": "https://ukdebtwatch.co.uk/og-image.jpg"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "UK Debt Watch Monthly",
+    "url": "https://ukdebtwatch.co.uk/reports/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "UK Debt Watch",
+     "item": "https://ukdebtwatch.co.uk/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Monthly reports",
+     "item": "https://ukdebtwatch.co.uk/reports/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "UK Debt Watch Monthly: November 2026",
+     "item": "https://ukdebtwatch.co.uk/reports/2026-11/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- udw-consent -->
+<div class="udw-consent" id="udw-consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can we use analytics cookies to see which pages are useful? No ads, nothing sold. <a href="/privacy/">Privacy and cookies</a></p>
+  <div class="udw-consent-btns">
+    <button type="button" data-udw-c="denied">Reject</button>
+    <button type="button" data-udw-c="granted">Accept</button>
+  </div>
+</div>
+<script id="udw-consent-js">
+(function () {
+  var box = document.getElementById('udw-consent');
+  var c = null;
+  try { c = localStorage.getItem('udw_consent'); } catch (e) {}
+  if (c !== 'granted' && c !== 'denied') box.hidden = false;
+  function clearGA() {
+    window['ga-disable-G-0KZHW8KQM0'] = true;
+    document.cookie.split(';').forEach(function (k) {
+      var n = k.split('=')[0].trim();
+      if (n.indexOf('_ga') === 0) {
+        document.cookie = n + '=; Max-Age=0; path=/';
+        document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname.replace(/^www\./, '');
+      }
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-udw-c]') : null;
+    if (t) {
+      var v = t.getAttribute('data-udw-c');
+      try { localStorage.setItem('udw_consent', v); } catch (err) {}
+      box.hidden = true;
+      if (v === 'granted') { window.udwLoadGA && window.udwLoadGA(); } else { clearGA(); }
+      return;
+    }
+    var o = e.target.closest ? e.target.closest('[data-udw-consent-open]') : null;
+    if (o) { box.hidden = false; var b = box.querySelector('button'); b && b.focus(); }
+  });
+})();
+</script>
+<!-- /udw-consent -->
+</body>
+</html>
