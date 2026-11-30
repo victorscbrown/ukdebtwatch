@@ -233,6 +233,16 @@
 
 
     /* ── BACK LINK + FOOTER ──────────────────────────────────── */
+    /* Read-next cards (dark pages) */
+    .udw-rn { max-width: 1000px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: #272727; border: 1px solid #272727; border-radius: 2px; }
+    .udw-rn a { display: block; background: #0a0a0a; padding: 18px 20px; text-decoration: none; color: #f5f2ee; }
+    .udw-rn a:hover { background: #111; }
+    .udw-rn .k { display: block; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #f04550; margin-bottom: 8px; }
+    .udw-rn b { display: block; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; line-height: 1.35; margin-bottom: 6px; color: #f5f2ee; }
+    .udw-rn .d { display: block; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.6; color: #a8a8a8; }
+    .rn-wrap { max-width: 760px; margin: 0 auto; padding: 34px 28px 8px; }
+    .rn-wrap .udw-rn { margin-top: 0; }
+    @media (max-width: 600px) { .rn-wrap { padding: 26px 18px 8px; } }
     .backlink { max-width: 760px; margin: 0 auto; padding: 34px 28px 8px; }
     .backlink a {
       display: inline-flex; align-items: center; gap: 10px;
@@ -389,6 +399,7 @@
     <h2>The bit that hurts is the interest</h2>
     <p>Debt itself is not automatically a crisis. Japan carries well over twice the UK's ratio and has done for decades. What matters is the cost of carrying it — and the UK's cost is unusually sensitive to inflation, because roughly a quarter of the government's debt is index-linked. When prices rise, the principal on those gilts rises with them, immediately.</p>
     <p>Interest payable came to <strong>£11.2 billion in October 2026 alone</strong>, of which £4.2 billion was the RPI-linked capital uplift. That is money that funds no hospital, teaches no child and repairs no road. It is the price of the last four decades of decisions, paid monthly, before anything else gets spent.</p>
+    <p><a href="/uk-debt-interest/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'3tn_interest_inline'})">Why the UK's interest bill has nearly tripled since 2019 →</a></p>
 
     <h2>A timeline of the trillions</h2>
     <ul class="timeline">
@@ -445,10 +456,12 @@
   </article>
 
 
-  <div class="backlink" style="display:flex;gap:12px;flex-wrap:wrap;">
-    <a href="/">← Watch the live UK debt counter</a>
-    <a href="/uk-national-debt-by-year/">UK debt by year →</a>
-    <a href="/your-share/">Work out your share →</a>
+  <div class="rn-wrap">
+    <nav class="udw-rn" aria-label="Read next">
+      <a href="/who-owns-uk-debt/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'3tn_next_owners'})"><span class="k">Ownership</span><b>Who does the UK owe £3 trillion to? <span aria-hidden="true">→</span></b><span class="d">Overseas investors, pension funds, the Bank of England and NS&amp;I savers.</span></a>
+      <a href="/your-share/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'3tn_next_share'})"><span class="k">Calculator</span><b>What is your share? <span aria-hidden="true">→</span></b><span class="d">Your personal and household share of the debt.</span></a>
+      <a href="/uk-national-debt-by-year/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'3tn_next_byyear'})"><span class="k">History</span><b>UK debt by year <span aria-hidden="true">→</span></b><span class="d">Every year since 1993 in one chart.</span></a>
+    </nav>
   </div>
   </main>
 

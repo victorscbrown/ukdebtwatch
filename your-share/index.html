@@ -237,6 +237,17 @@
 
 
     /* ── BACKLINK + FOOTER ───────────────────────────────────── */
+    /* Read-next cards (dark pages) */
+    .udw-rn { max-width: 1000px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: #272727; border: 1px solid #272727; border-radius: 2px; }
+    .udw-rn a { display: block; background: #0a0a0a; padding: 18px 20px; text-decoration: none; color: #f5f2ee; }
+    .udw-rn a:hover { background: #111; }
+    .udw-rn .k { display: block; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #f04550; margin-bottom: 8px; }
+    .udw-rn b { display: block; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; line-height: 1.35; margin-bottom: 6px; color: #f5f2ee; }
+    .udw-rn .d { display: block; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.6; color: #a8a8a8; }
+    .hist-line { margin: 14px 0 20px; font-size: 13px; line-height: 1.7; color: #a8a8a8; }
+    .hist-line a { color: var(--ice); text-decoration: underline; text-underline-offset: 2px; }
+    .hist-line a:hover { color: #fff; }
+    .calc .udw-rn { margin-top: 36px; }
     .backlink { max-width: 760px; margin: 0 auto; padding: 34px 28px 8px; display: flex; gap: 12px; flex-wrap: wrap; }
     .backlink a {
       display: inline-flex; align-items: center; gap: 10px; font-size: 12px;
@@ -363,6 +374,7 @@
       <div class="hr-val" id="r-share">£—</div>
       <p class="hr-note">Rising by <strong id="r-rate">£—</strong> a day, every day, whatever you do. Your household of <strong id="r-hh-n">2</strong> carries <strong id="r-household">£—</strong> between you.</p>
     </div>
+      <p class="hist-line">At the end of 1993 the national debt was £234.9bn. By the end of 2025 it was £2,924.5bn, more than twelve times larger (ONS). <a href="/uk-national-debt-by-year/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'calc_history_line'})">See every year on the chart →</a></p>
 
     <div class="results">
       <div class="res">
@@ -396,7 +408,13 @@
     <div class="share-row">
       <button class="share-btn" id="btn-copy" type="button">Copy my figure</button>
       <a class="share-btn" id="btn-x" href="#" target="_blank" rel="noopener">Post it on X</a>
+      <a class="share-btn" id="btn-wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
     </div>
+    <nav class="udw-rn" aria-label="Read next">
+      <a href="/who-owns-uk-debt/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'calc_next_owners'})"><span class="k">Ownership</span><b>Who is your share owed to? <span aria-hidden="true">→</span></b><span class="d">Overseas investors, pension funds, the Bank of England and NS&amp;I savers.</span></a>
+      <a href="/uk-debt-vs-other-countries/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'calc_next_compare'})"><span class="k">Comparison</span><b>Is that high? How the UK compares <span aria-hidden="true">→</span></b><span class="d">The UK next to the US, Japan, France, Italy, Germany and Canada.</span></a>
+      <a href="/uk-national-debt-by-year/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'calc_next_history'})"><span class="k">History</span><b>How we got here: debt by year <span aria-hidden="true">→</span></b><span class="d">Every year since 1993 in one chart, in cash and as a share of GDP.</span></a>
+    </nav>
   </div>
 
   <section class="prose">
@@ -614,6 +632,8 @@
     $('btn-x').href = 'https://x.com/intent/post?text=' +
       encodeURIComponent(text + ' Work out yours:') +
       '&url=' + encodeURIComponent('https://ukdebtwatch.co.uk/your-share/');
+    $('btn-wa').href = 'https://wa.me/?text=' +
+      encodeURIComponent(text + ' Work out yours: https://ukdebtwatch.co.uk/your-share/');
   }
 
   ['in-income', 'in-age', 'in-household'].forEach(id =>
@@ -656,6 +676,8 @@
   
   $('btn-x').addEventListener('click', () =>
     track('calculator_share', { method: 'x' }));
+  $('btn-wa').addEventListener('click', () =>
+    track('calculator_share', { method: 'whatsapp' }));
 
   /* One event when someone actually engages with the inputs */
   let used = false;

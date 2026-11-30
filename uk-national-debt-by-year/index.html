@@ -243,6 +243,9 @@
     .faq details[open] summary::after { content: '−'; }
     .faq p { font-size: 13.5px; color: #a8a8a8; line-height: 1.8; padding: 0 0 16px; }
 
+    .chart-share { margin: 14px 0 0; font-size: 13px; }
+    .chart-share a { color: #a8dadc; text-decoration: underline; text-underline-offset: 2px; }
+    .chart-share a:hover { color: #fff; }
     .next {
       max-width: 1000px; margin: 48px auto 0; display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -375,6 +378,7 @@
         <span>Dotted section: UK Debt Watch <a href="/">live estimate</a></span>
       </figcaption>
     </figure>
+    <p class="chart-share"><a href="/your-share/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'byyear_chart_share'})">What's your share of today's debt? →</a></p>
 
     <article class="article">
       <h2>What the chart shows</h2>
@@ -458,9 +462,9 @@
     </section>
 
     <nav class="next" aria-label="More from UK Debt Watch">
-      <a href="/"><b>Live debt clock</b><span>The UK debt now, second by second</span></a>
-      <a href="/your-share/"><b>Your share</b><span>Work out your personal share of the debt</span></a>
-      <a href="/3-trillion/"><b>The £3 trillion milestone</b><span>When the debt passes £3 trillion</span></a>
+      <a href="/uk-debt-interest/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'byyear_next_interest'})"><b>What does this debt cost?</b><span>Why the interest bill has nearly tripled since 2019</span></a>
+      <a href="/uk-debt-vs-other-countries/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'byyear_next_compare'})"><b>Is UK debt high?</b><span>How Britain compares with the US, Japan, France, Italy, Germany and Canada</span></a>
+      <a href="/your-share/" onclick="window.gtag&&gtag('event','article_hook_click',{hook:'byyear_next_share'})"><b>Your share</b><span>Work out your personal share of the debt</span></a>
     </nav>
   </div>
   </main>
