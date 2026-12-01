@@ -124,6 +124,8 @@
       text-transform: uppercase;
     }
     .header-right { font-size: 12px; color: #666; letter-spacing: .1em; }
+    /* Header status: hide below the width where it fits in full, rather than cut off the release date */
+    @media (max-width: 1179px) { #header-right { display: none; } }
 
     /* ── TICKER ──────────────────────────────────────────────── */
     .ticker-wrap {
@@ -848,8 +850,8 @@
      bar can never contradict the tiles again.                  */
   $('rate-val').textContent    = '▲ £' + fmtInt(PER_SECOND);
   $('header-right').textContent =
-    'ONS DATA · ' + BASELINE_DATE.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).toUpperCase() +
-    ' · NEXT RELEASE ' + NEXT_RELEASE;
+    BASELINE_DATE.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).toUpperCase() +
+    ' DATA · NEXT UPDATE ' + NEXT_RELEASE;
 
   const ctx = [
     ['Baseline',   BASELINE_LABEL],
