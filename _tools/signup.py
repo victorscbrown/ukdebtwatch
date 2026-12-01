@@ -13,7 +13,7 @@ HONEYPOT = "b_846e5e324a5b574888386b89a_708443c3bb"
 # To switch on: Mailchimp > Audience > Groups > create a checkbox group with these options IN THIS ORDER
 # (Mailchimp numbers them 1, 2, 4), then copy the group number from the embedded form code
 # (name="group[12345][1]") into GROUP_ID and re-run this script.
-GROUP_ID = ""
+GROUP_ID = "14"  # Mailchimp group "Email me about", created 1 Dec 2026 (options: 1 UK Debt Watch Monthly, 2 ONS release-day alert, 4 Planner reminder)
 CHOICES = [  # (bit, label)
     (1, "UK Debt Watch Monthly (1 email a month)"),
     (2, "An alert the day new ONS debt figures are out"),

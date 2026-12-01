@@ -85,6 +85,11 @@ the ONS actually published rather than forcing the update to fit. That happened 
 running: the September release was expected to confirm £3 trillion and did not, and the
 October release confirmed it a month earlier than the page had projected.
 
+Also update the homepage **Next updates** countdown in the same commit (see "Homepage
+"Next updates" countdown" below): refresh the four static fallback dates inside `#nu-list`,
+and if any source in `window.UDW_RELEASES` has fewer than 3 future dates, add newly
+announced official dates (never guess one).
+
 Tax bands in `your-share/index.html` are separate and change each April, not monthly.
 
 ## Deploying
@@ -137,7 +142,7 @@ A data page with the latest official household debt figures. Every figure on it 
 | UK Finance, Mortgage arrears and possessions | homeowner and buy-to-let arrears, possessions, quarterly and annual change | about 6 weeks after each quarter (Feb, May, Aug, Nov) |
 | Insolvency Service, Individual insolvency statistics | monthly total and by type (E&W), 12-month rate per 10,000 adults, Scotland quarter, Northern Ireland month | around the 17th–20th of the month |
 
-When a source updates, change every place its figures appear: the six tiles, the "Latest figures" line, the section prose, the charts (bar widths are % of the largest value × 78), the arrears table, "What it means for households", "Next updates" and the sources list. The **Insight of the month** panel is rewritten once a month alongside the monthly report, from the newest figures, and names only groups that a source identifies as affected. Quote only figures read on the official release page; never estimate. Do not give advice: link people to /help/ and /debt-planner/.
+When a source updates, change every place its figures appear: the six tiles, the "Latest figures" line, the section prose, the charts (bar widths are % of the largest value × 78), the arrears table, "What it means for households", "Next updates" and the sources list. Also, in the same commit, keep the homepage countdown current (see "Homepage "Next updates" countdown"): when Money and Credit updates, add the "Next release date" from its release page to `mc` in `window.UDW_RELEASES` in index.html, and refresh the static fallback dates inside `#nu-list`. The **Insight of the month** panel is rewritten once a month alongside the monthly report, from the newest figures, and names only groups that a source identifies as affected. Quote only figures read on the official release page; never estimate. Do not give advice: link people to /help/ and /debt-planner/.
 
 ## Email sign-up (UK Debt Watch Monthly, added 30 Nov 2026)
 
@@ -157,7 +162,7 @@ Nothing is sent anywhere. "Remember my plan on this device" (opt-in) keeps the d
 
 ## Email choices (added 1 Dec 2026)
 
-`_tools/signup.py` can offer checkboxes for UK Debt Watch Monthly, an ONS release-day alert and (on the planner) a monthly plan reminder, as a Mailchimp group. They stay hidden until `GROUP_ID` is set (see the comment in the script for the one-off Mailchimp setup), then re-run the script. Whoever sends the emails sends only to the group each person chose: Monthly to "UK Debt Watch Monthly", the release-day alert to "An alert the day new ONS debt figures are out", and the planner reminder to "A monthly reminder to update my debt plan", with a link to https://ukdebtwatch.co.uk/debt-planner/#update. People who signed up before the group existed have no group set and should keep getting the Monthly.
+`_tools/signup.py` can offer checkboxes for UK Debt Watch Monthly, an ONS release-day alert and (on the planner) a monthly plan reminder, as a Mailchimp group. They are live: the Mailchimp group "Email me about" (group 14 in the UK Debt Watch Monthly audience; options 1 UK Debt Watch Monthly, 2 ONS release-day alert, 4 Planner reminder) was created on 1 Dec 2026 and `GROUP_ID` is set. If the group is ever recreated, update `GROUP_ID` and re-run the script. Whoever sends the emails sends only to the group each person chose: Monthly to "UK Debt Watch Monthly", the release-day alert to "An alert the day new ONS debt figures are out", and the planner reminder to "A monthly reminder to update my debt plan", with a link to https://ukdebtwatch.co.uk/debt-planner/#update. People who signed up before the group existed have no group set and should keep getting the Monthly.
 
 ## Monthly report (/reports/, added 20 Nov 2026)
 

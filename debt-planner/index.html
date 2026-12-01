@@ -401,7 +401,8 @@ footer p{margin:6px 0}
   <p class="udw-su-k">Monthly check-in</p>
   <h2 class="udw-su-t" id="udw-su-t-planner">Get a monthly nudge to update your plan</h2>
   <p class="udw-su-p">1 email a month with the latest UK debt figures and a link back to this planner. We never see your plan or your balances.</p>
-  <form action="https://gmail.us17.list-manage.com/subscribe/post?u=846e5e324a5b574888386b89a&id=708443c3bb" method="post" target="_blank" onsubmit="window.gtag&amp;&amp;gtag('event','newsletter_signup',{location:'planner'})">
+  <form action="https://gmail.us17.list-manage.com/subscribe/post?u=846e5e324a5b574888386b89a&id=708443c3bb" method="post" target="_blank" onsubmit="var b=this.querySelectorAll('.udw-su-c input:checked').length;if(!b){this.querySelector('.udw-su-err').textContent='Tick at least one email to sign up.';return false;}window.gtag&amp;&amp;gtag('event','newsletter_signup',{location:'planner'})">
+    <fieldset class="udw-su-c"><legend>Email me about</legend><label><input type="checkbox" name="group[14][4]" value="4" checked />A monthly reminder to update my debt plan</label><label><input type="checkbox" name="group[14][1]" value="1" />UK Debt Watch Monthly (1 email a month)</label></fieldset>
     <label class="udw-su-l" for="udw-su-e-planner">Email address</label>
     <div class="udw-su-row"><input type="email" name="EMAIL" id="udw-su-e-planner" required autocomplete="email" placeholder="you@example.com" /><button type="submit">Sign up</button></div>
     <div class="udw-su-hp" aria-hidden="true"><input type="text" name="b_846e5e324a5b574888386b89a_708443c3bb" tabindex="-1" value="" /></div>
