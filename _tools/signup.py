@@ -8,6 +8,23 @@ NEXT_RELEASE = "22 December 2026"
 ACTION = "https://gmail.us17.list-manage.com/subscribe/post?u=846e5e324a5b574888386b89a&id=708443c3bb"
 HONEYPOT = "b_846e5e324a5b574888386b89a_708443c3bb"
 
+# Email choices (Mailchimp group "Email me about", checkboxes). Leave GROUP_ID empty until the group
+# exists in Mailchimp: the form then shows no choices and everyone gets UK Debt Watch Monthly.
+# To switch on: Mailchimp > Audience > Groups > create a checkbox group with these options IN THIS ORDER
+# (Mailchimp numbers them 1, 2, 4), then copy the group number from the embedded form code
+# (name="group[12345][1]") into GROUP_ID and re-run this script.
+GROUP_ID = ""
+CHOICES = [  # (bit, label)
+    (1, "UK Debt Watch Monthly (1 email a month)"),
+    (2, "An alert the day new ONS debt figures are out"),
+    (4, "A monthly reminder to update my debt plan"),
+]
+# Which choices each kind of block shows, and which start ticked
+CHOICE_SETS = {
+    "default": ([1, 2], [1]),
+    "planner": ([4, 1], [4]),
+}
+
 # page -> (location name for GA, insert-before anchor (must occur exactly once), extra classes)
 # "gut" adds side gutters where the parent has none; c704/c728 match a narrower text column
 PAGES = {
@@ -21,6 +38,14 @@ PAGES = {
     "3-trillion/index.html":                 ("3tn",           '  <div class="rn-wrap">', "gut c704"),
     "reports/index.html":                    ("reports",       '  <article>', "gut c728"),
     "household-debt/index.html":             ("household",     '  <nav class="udw-rn" aria-label="Read next">'),
+    "debt-planner/index.html":               ("planner",       '  <section class="faq" aria-labelledby="faqh">'),
+}
+
+# Per-location wording (default wording otherwise)
+COPY = {
+    "planner": dict(kicker="Monthly check-in", title="Get a monthly nudge to update your plan",
+                    text="1 email a month with the latest UK debt figures and a link back to this planner. We never see your plan or your balances.",
+                    choices="planner"),
 }
 
 CSS = """<style id="udw-signup">
@@ -39,6 +64,16 @@ CSS = """<style id="udw-signup">
 .udw-su-n{margin:12px 0 0;font-size:12px;line-height:1.6;color:#a8a8a8}
 .udw-su-n a{color:#a8dadc;text-decoration:underline;text-underline-offset:2px}
 .udw-su-hp{position:absolute;left:-5000px}
+.udw-su-c{border:0;margin:0 0 14px;padding:0}
+.udw-su-c legend{padding:0;margin:0 0 8px;font-size:12px;letter-spacing:.08em;color:#a8a8a8}
+.udw-su-c label{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px;font-size:14px;line-height:1.45;color:#e6e3df;cursor:pointer}
+.udw-su-c input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#2ec4b6}
+.udw-su-err{margin:8px 0 0;font-size:13px;color:#f4a261}
+.udw-su-err:empty{display:none}
+.udw-su.light .udw-su-c legend{color:#555}
+.udw-su.light .udw-su-c label{color:#222;font-size:16px}
+.udw-su.light .udw-su-c input{accent-color:#0f6f66}
+.udw-su.light .udw-su-err{color:#9a3d00}
 .udw-su.light{background:#fffdf9;border-color:#d9d5cd;border-left-color:#f04550;color:#111;font-family:'DM Sans',sans-serif}
 .udw-su.light .udw-su-k,.udw-su.light .udw-su-l,.udw-su.light .udw-su-n{font-family:'DM Mono',ui-monospace,Menlo,monospace}
 .udw-su.light .udw-su-k{color:#b3262f}
@@ -56,17 +91,37 @@ CSS = """<style id="udw-signup">
 </style>
 """
 
+def choices_html(loc, which):
+    if not GROUP_ID:
+        return ""
+    show, ticked = CHOICE_SETS[which]
+    labels = dict(CHOICES)
+    rows = "".join(
+        f'<label><input type="checkbox" name="group[{GROUP_ID}][{b}]" value="{b}"{" checked" if b in ticked else ""} />{labels[b]}</label>'
+        for b in show)
+    return f'    <fieldset class="udw-su-c"><legend>Email me about</legend>{rows}</fieldset>\n'
+
 def block(loc, light, extra=""):
     cls = " ".join(c for c in ["udw-su", "light" if light else "", extra] if c)
+    c = COPY.get(loc, {})
+    kicker = c.get("kicker", f"Next ONS release · {NEXT_RELEASE}")
+    title = c.get("title", "Get UK Debt Watch Monthly")
+    text = c.get("text", "1 email a month, when the ONS figures are out. No spam." if not GROUP_ID
+                 else "Choose what you want: the monthly round-up, an alert on release day, or both. No spam.")
+    ch = choices_html(loc, c.get("choices", "default"))
+    check = ("var b=this.querySelectorAll('.udw-su-c input:checked').length;"
+             "if(!b){this.querySelector('.udw-su-err').textContent='Tick at least one email to sign up.';return false;}"
+             if ch else "")
     return f"""<!-- udw-signup -->
 <section class="{cls}" aria-labelledby="udw-su-t-{loc}">
-  <p class="udw-su-k">Next ONS release · {NEXT_RELEASE}</p>
-  <h2 class="udw-su-t" id="udw-su-t-{loc}">Get UK Debt Watch Monthly</h2>
-  <p class="udw-su-p">1 email a month, when the ONS figures are out. No spam.</p>
-  <form action="{ACTION}" method="post" target="_blank" onsubmit="window.gtag&amp;&amp;gtag('event','newsletter_signup',{{location:'{loc}'}})">
-    <label class="udw-su-l" for="udw-su-e-{loc}">Email address</label>
+  <p class="udw-su-k">{kicker}</p>
+  <h2 class="udw-su-t" id="udw-su-t-{loc}">{title}</h2>
+  <p class="udw-su-p">{text}</p>
+  <form action="{ACTION}" method="post" target="_blank" onsubmit="{check}window.gtag&amp;&amp;gtag('event','newsletter_signup',{{location:'{loc}'}})">
+{ch}    <label class="udw-su-l" for="udw-su-e-{loc}">Email address</label>
     <div class="udw-su-row"><input type="email" name="EMAIL" id="udw-su-e-{loc}" required autocomplete="email" placeholder="you@example.com" /><button type="submit">Sign up</button></div>
     <div class="udw-su-hp" aria-hidden="true"><input type="text" name="{HONEYPOT}" tabindex="-1" value="" /></div>
+    <p class="udw-su-err" role="alert"></p>
   </form>
   <p class="udw-su-n">Unsubscribe any time. <a href="/privacy/#email">How we use your email</a></p>
 </section>

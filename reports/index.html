@@ -512,6 +512,16 @@ article ul.list li::before{color:#b3262f}
 .udw-su-n{margin:12px 0 0;font-size:12px;line-height:1.6;color:#a8a8a8}
 .udw-su-n a{color:#a8dadc;text-decoration:underline;text-underline-offset:2px}
 .udw-su-hp{position:absolute;left:-5000px}
+.udw-su-c{border:0;margin:0 0 14px;padding:0}
+.udw-su-c legend{padding:0;margin:0 0 8px;font-size:12px;letter-spacing:.08em;color:#a8a8a8}
+.udw-su-c label{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px;font-size:14px;line-height:1.45;color:#e6e3df;cursor:pointer}
+.udw-su-c input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#2ec4b6}
+.udw-su-err{margin:8px 0 0;font-size:13px;color:#f4a261}
+.udw-su-err:empty{display:none}
+.udw-su.light .udw-su-c legend{color:#555}
+.udw-su.light .udw-su-c label{color:#222;font-size:16px}
+.udw-su.light .udw-su-c input{accent-color:#0f6f66}
+.udw-su.light .udw-su-err{color:#9a3d00}
 .udw-su.light{background:#fffdf9;border-color:#d9d5cd;border-left-color:#f04550;color:#111;font-family:'DM Sans',sans-serif}
 .udw-su.light .udw-su-k,.udw-su.light .udw-su-l,.udw-su.light .udw-su-n{font-family:'DM Mono',ui-monospace,Menlo,monospace}
 .udw-su.light .udw-su-k{color:#b3262f}
@@ -553,6 +563,7 @@ article ul.list li::before{color:#b3262f}
     <label class="udw-su-l" for="udw-su-e-reports">Email address</label>
     <div class="udw-su-row"><input type="email" name="EMAIL" id="udw-su-e-reports" required autocomplete="email" placeholder="you@example.com" /><button type="submit">Sign up</button></div>
     <div class="udw-su-hp" aria-hidden="true"><input type="text" name="b_846e5e324a5b574888386b89a_708443c3bb" tabindex="-1" value="" /></div>
+    <p class="udw-su-err" role="alert"></p>
   </form>
   <p class="udw-su-n">Unsubscribe any time. <a href="/privacy/#email">How we use your email</a></p>
 </section>
