@@ -126,18 +126,39 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
 .keep-mail a,.wb a{color:var(--text)}
 .print-only{display:none}
 @media print{
-  :root{--bg:#fff;--panel:#fff;--panel-2:#fff;--text:#111;--muted:#444;--faint:#666;--line:#bbb}
-  body{background:#fff;color:#111}
-  .udw-h,.udw-f,.udw-consent,.udw-su,.faq,.wb,.privacy,.lede,.eyebrow,#keepBox,.toggle,.row-actions,main>section.step,button{display:none!important}
-  .print-only{display:block}
-  .step{border-color:#bbb;break-inside:avoid;padding:12px 0;margin:12px 0;border-width:0 0 1px;border-radius:0}
-  details>summary{display:none}
-  .tip{display:none!important}
-  a{color:#111}
-  .ps-t{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:13px}
-  .ps-t th,.ps-t td{text-align:right;padding:4px 6px;border-bottom:1px solid #ccc}
-  .ps-t th:first-child,.ps-t td:first-child{text-align:left}
-  .ps-p{margin:4px 0;font-size:13px}
+  @page{size:A4;margin:14mm 14mm 12mm}
+  html,body{background:#fff!important}
+  body>*:not(#printDoc){display:none!important}
+  #printDoc{display:block!important;color:#111;font:11pt/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printDoc a{color:#111}
+  #printDoc h1{font-size:18pt;line-height:1.2;margin:0 0 2mm}
+  #printDoc h2{font-size:13pt;line-height:1.25;margin:5mm 0 2mm;break-after:avoid}
+  #printDoc h3{font-size:11pt;margin:3mm 0 1mm}
+  #printDoc p{margin:0 0 2mm}
+  .pd-wrap{width:100%;border-collapse:collapse}
+  .pd-wrap>tbody>tr>td,.pd-wrap>tfoot>tr>td{padding:0}
+  .pd-wrap>tfoot>tr>td.pd-foot{padding-top:4mm}
+  .pd-foot div{border-top:1px solid #999;padding-top:2mm;font-size:9pt;line-height:1.35;color:#333}
+  #printDoc .pd-foot p{margin:0}
+  .pd-head{border-bottom:2px solid #111;padding-bottom:2mm;margin-bottom:4mm}
+  .pd-strong{font-weight:700}
+  .pd-box{border:1px solid #777;border-radius:3mm;padding:3mm 4mm;margin:0 0 4mm;break-inside:avoid}
+  #printDoc .pd-box h2{margin-top:0}
+  .pd-warn{border:2px solid #111}
+  .pd-kv{width:100%;border-collapse:collapse}
+  .pd-kv th{text-align:left;font-weight:400;padding:1.2mm 3mm 1.2mm 0;border-bottom:1px solid #ddd;width:62%}
+  .pd-kv td{text-align:right;font-weight:700;padding:1.2mm 0;border-bottom:1px solid #ddd}
+  .pd-t{width:100%;border-collapse:collapse;font-size:10pt;margin:0 0 4mm}
+  .pd-t th,.pd-t td{text-align:right;padding:1.4mm 2mm;border-bottom:1px solid #ccc;vertical-align:top}
+  .pd-t th{border-bottom:1.5px solid #111}
+  .pd-t th:first-child,.pd-t td:first-child{text-align:left}
+  .pd-t td:first-child{min-width:24mm}
+  .pd-t tr{break-inside:avoid}
+  .pd-yr td{background:#f0f0f0}
+  .pd-list{margin:0 0 3mm;padding-left:6mm}
+  .pd-list li{margin:0 0 1mm}
+  .pd-last{break-before:page}
+  .pd-keep{break-inside:avoid}
 }
 #results[hidden]{display:none}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -327,7 +348,7 @@ footer p{margin:6px 0}
 
   <!-- STEP 2 -->
   <section class="step" aria-labelledby="s2">
-    <div class="step-head"><span class="step-num">2</span><div><h2 id="s2">Your other debts</h2><p class="hint">Credit cards, loans, overdrafts, car finance, buy now pay later. Use your latest statements. The figures below are examples, so replace them with your own.</p></div></div>
+    <div class="step-head"><span class="step-num">2</span><div><h2 id="s2">Your other debts</h2><p class="hint">Credit cards, loans, overdrafts, car finance, buy now pay later. Use your latest statements. The figures below are examples, so replace them with your own. Use a nickname for each debt, not an account or card number.</p></div></div>
     <div id="debts"></div>
     <div class="row-actions">
       <button class="btn" type="button" id="addDebt">+ Add a debt</button>
@@ -348,7 +369,6 @@ footer p{margin:6px 0}
 
   <!-- RESULTS -->
   <section id="results" hidden aria-live="polite">
-    <div class="print-only" id="printSummary"></div>
     <div class="step" id="stopBox" hidden></div>
 
     <div class="step" id="planBox">
@@ -425,6 +445,7 @@ footer p{margin:6px 0}
     <p>It assumes rates and minimum payments stay the same and that you add no new borrowing. Real minimums often fall as balances fall, and 0% deals end, so treat the dates as a guide and rerun the plan when things change.</p>
   </section>
 </main>
+<div id="printDoc" class="print-only"></div>
 
 <footer class="udw-f">
   <div class="udw-f-in">
@@ -474,7 +495,7 @@ footer p{margin:6px 0}
     var el = document.createElement('div');
     el.className='debt';
     el.innerHTML =
-      '<div class="name"><label class="f" for="n'+id+'">Debt</label><input type="text" id="n'+id+'" data-k="name" placeholder="e.g. Credit card" value="'+esc(d.name)+'"></div>'+
+      '<div class="name"><label class="f" for="n'+id+'">Debt</label><input type="text" id="n'+id+'" data-k="name" placeholder="e.g. Card 1" value="'+esc(d.name)+'"></div>'+
       '<div><label class="f" for="b'+id+'">Balance £</label><input type="number" id="b'+id+'" data-k="balance" inputmode="decimal" min="0" step="0.01" value="'+esc(d.balance)+'"></div>'+
       '<div><label class="f" for="a'+id+'">APR %</label><input type="number" id="a'+id+'" data-k="apr" inputmode="decimal" min="0" step="0.1" value="'+esc(d.apr)+'"></div>'+
       '<div><label class="f" for="m'+id+'">Min / month £</label><input type="number" id="m'+id+'" data-k="min" inputmode="decimal" min="0" step="0.01" value="'+esc(d.min)+'"></div>'+
@@ -673,14 +694,17 @@ footer p{margin:6px 0}
       stop.hidden=false;
       stop.innerHTML='<div class="callout stop"><strong>A payoff plan won\'t work at this budget.</strong><p>'+gap+'</p>'+
         '<p>This is exactly when free debt advice helps most. An adviser can contact lenders for you, ask them to freeze interest, and explain options such as Breathing Space, a debt management plan or a debt relief order. Get in touch <em>before</em> you miss payments. It\'s free and confidential:</p>'+ADVICE+
-        '<p>Avoid companies that charge fees for debt help. Free services offer the same solutions.</p></div>';
+        '<p>Avoid companies that charge fees for debt help. Free services offer the same solutions.</p>'+
+        '<div class="row-actions"><button class="btn" type="button" id="stopPdf">Save this as a PDF</button></div></div>';
+      stopInfo={debts:debts,budget:budget,mins:minsTotal,gap:gap};
+      $('stopPdf').addEventListener('click',function(){ printPlan('unaffordable'); });
       ['planBox','timelineBox','keepBox'].forEach(function(id){$(id).hidden=true;});
       lastRuns=null;
       track('calculator_used',{tool:'debt_planner',debts:debts.length,outcome:'unaffordable'});
       stop.scrollIntoView({behavior:'smooth',block:'start'});
       return;
     }
-    stop.hidden=true; $('planBox').hidden=false; $('timelineBox').hidden=false; $('keepBox').hidden=false;
+    stopInfo=null; stop.hidden=true; $('planBox').hidden=false; $('timelineBox').hidden=false; $('keepBox').hidden=false;
 
     var av=simulate(debts,budget,'avalanche'), sb=simulate(debts,budget,'snowball'), mn=simulate(debts,budget,'minimum');
     lastRuns={avalanche:av,snowball:sb};
@@ -762,22 +786,119 @@ footer p{margin:6px 0}
     else { forgetPlan(); $('welcomeBack').hidden=true; msg('Forgotten. Nothing about your plan is saved on this device.'); }
   });
 
+  /* ---------- PDF: a print-only document built on this device, never sent anywhere ---------- */
+  var stopInfo=null, PAGE_TITLE=document.title;
+  function sum(a){return a.reduce(function(s,x){return s+x;},0);}
+  function monthLong(m){return new Date(startY,startM+m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});}
+  function tickedPriority(){return Array.prototype.filter.call(document.querySelectorAll('#priority input'),function(i){return i.checked;}).map(function(i){return i.value;});}
+  function pdRow(k,v){return '<tr><th scope="row">'+k+'</th><td>'+v+'</td></tr>';}
+  var PD_HELP='<ul class="pd-list">'+
+    '<li><strong>StepChange</strong>: 0800 138 1111, stepchange.org</li>'+
+    '<li><strong>National Debtline</strong>: 0808 808 4000, nationaldebtline.org</li>'+
+    '<li><strong>Citizens Advice</strong>: citizensadvice.org.uk</li>'+
+    '<li><strong>MoneyHelper</strong>: moneyhelper.org.uk</li></ul>'+
+    '<p>All four are free and confidential. More help: <a href="https://ukdebtwatch.co.uk/help/">ukdebtwatch.co.uk/help/</a></p>';
+  var PD_LIMITS='<div class="pd-keep"><h2>Assumptions and limits</h2><ul class="pd-list">'+
+    '<li>This plan assumes rates and minimum payments stay the same, and that you add no new borrowing.</li>'+
+    '<li>Real minimums often fall as balances fall, and 0% deals end, so treat the dates as a guide and re-run the plan when things change.</li>'+
+    '<li>This is not financial advice, and it does not recommend a particular product or debt solution.</li></ul></div>';
+  function pdPriority(){
+    var t=tickedPriority(); if(!t.length) return '';
+    return '<div class="pd-box pd-warn"><h2>Priority debts</h2><p>You ticked: <strong>'+esc(t.join(', '))+'</strong>.</p>'+
+      '<p>Deal with these first. Missing them can lead to losing your home, enforcement agents, or losing your energy supply. Get free advice before you miss a payment. See "Where to get help" in this plan.</p></div>';
+  }
+  function pdShell(body){
+    return '<table class="pd-wrap"><tfoot><tr><td class="pd-foot"><div><p>ukdebtwatch.co.uk — Debt Payoff Planner. Not financial advice.</p>'+
+      '<p>To update this plan, go back to the planner on the same device. Your plan is saved on this device only if you chose "Remember my plan on this device".</p></div></td></tr></tfoot><tbody><tr><td>'+
+      '<header class="pd-head"><h1>UK Debt Watch — Debt Payoff Plan</h1><p>Date generated: '+longDate(new Date())+'</p>'+
+      '<p class="pd-strong">Generated in your browser. UK Debt Watch does not hold a copy of this plan.</p></header>'+
+      body+'</td></tr></tbody></table>';
+  }
+  function pdDebtRows(list){
+    return list.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td>'+GBP2.format(d.balance)+'</td><td>'+d.apr+'%</td><td>'+GBP2.format(d.min)+'</td>';});
+  }
+  function pdPlan(){
+    var av=lastRuns.avalanche, sb=lastRuns.snowball, run=lastRuns[currentMethod], debts=lastPlan.debts, isSb=currentMethod==='snowball';
+    var free=function(r){return r.done?monthLong(r.months):'Not within 50 years at this payment';};
+    var diff=sb.totalInt-av.totalInt;
+    var saved=Math.abs(diff)<1?'£0 — both methods cost the same here':diff>0?GBP.format(diff):'£0 — snowball costs '+GBP.format(-diff)+' less here';
+    var rank=function(r){
+      var order=r.debts.map(function(d,i){return i;}).sort(function(a,b){var pa=r.debts[a].paidOff||1e9, pb=r.debts[b].paidOff||1e9; return (pa-pb)||(a-b);});
+      var rk=[]; order.forEach(function(i,k){rk[i]=k+1;}); return {order:order,rank:rk};
+    };
+    var ra=rank(av), rs=rank(sb), rc=isSb?rs:ra, first=run.debts[rc.order[0]];
+    var when=function(r,i){return r.debts[i].paidOff?dateOf(r.debts[i].paidOff):'not cleared';};
+    var h='<div class="pd-box"><h2>Summary</h2><table class="pd-kv">'+
+      pdRow('Total debt',GBP.format(sum(debts.map(function(d){return d.balance;}))))+
+      pdRow('Number of debts',debts.length)+
+      pdRow('Monthly payment used in this plan',GBP2.format(lastPlan.budget))+
+      pdRow('Plan starts',monthLong(1))+
+      pdRow('Debt-free date, avalanche (highest APR first)',free(av))+
+      pdRow('Debt-free date, snowball (smallest balance first)',free(sb))+
+      pdRow('Total interest, avalanche',GBP.format(av.totalInt))+
+      pdRow('Total interest, snowball',GBP.format(sb.totalInt))+
+      pdRow('Interest saved by using avalanche instead of snowball',saved)+
+      pdRow('Method used for the order and schedule in this plan',isSb?'Snowball (smallest balance first)':'Avalanche (highest APR first)')+
+      (first&&first.paidOff?pdRow('First debt cleared',esc(first.name)+' — '+monthLong(first.paidOff)):'')+
+      '</table></div>'+pdPriority();
+    var rows=pdDebtRows(debts);
+    h+='<h2>Your debts, in payoff order</h2><p>Listed in the order the '+(isSb?'snowball':'avalanche')+' method pays them off. The last two columns show each debt\'s place in the order and the month it is cleared, for both methods.</p>'+
+      '<table class="pd-t"><thead><tr><th>Debt</th><th>Balance</th><th>APR</th><th>Minimum a month</th><th>Avalanche: order · cleared</th><th>Snowball: order · cleared</th></tr></thead><tbody>'+
+      rc.order.map(function(i){return rows[i]+'<td>'+ra.rank[i]+' · '+when(av,i)+'</td><td>'+rs.rank[i]+' · '+when(sb,i)+'</td></tr>';}).join('')+'</tbody></table>';
+    var prev=sum(run.start), months=run.rows.map(function(r){
+      var paid=0; for(var k in r.paid) paid+=r.paid[k];
+      var end=sum(r.bals), it=Math.max(0,end-prev+paid); prev=end; return {m:r.m,paid:paid,it:it,end:end};
+    });
+    var cell=function(label,paid,it,end,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+label+'</td><td>'+GBP2.format(paid)+'</td><td>'+GBP2.format(it)+'</td><td>'+GBP2.format(end)+'</td></tr>';};
+    var sched=months.slice(0,12).map(function(x){return cell(monthLong(x.m),x.paid,x.it,x.end);}).join('');
+    for(var s=12;s<months.length;s+=12){
+      var blk=months.slice(s,s+12), a=blk[0], z=blk[blk.length-1];
+      sched+=cell(dateOf(a.m)+(blk.length>1?' to '+dateOf(z.m):''),sum(blk.map(function(x){return x.paid;})),sum(blk.map(function(x){return x.it;})),z.end,'pd-yr');
+    }
+    h+='<h2>Month-by-month plan ('+(isSb?'snowball':'avalanche')+')</h2><p>The first 12 months in full, then one shaded row for each 12 months after that, showing the total paid and interest for those months.</p>'+
+      '<table class="pd-t"><thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Owed at the end</th></tr></thead><tbody>'+sched+'</tbody></table>'+
+      '<p class="pd-strong">Total paid over the plan: '+GBP2.format(run.totalPaid)+'. Total interest paid: '+GBP2.format(run.totalInt)+'.</p>';
+    h+='<section class="pd-last"><h2>What to do next</h2><ol class="pd-list">'+
+      '<li>Pay the minimum on every debt, and put the rest of your monthly amount on the first debt in "Your debts, in payoff order".</li>'+
+      '<li>When a debt is cleared, roll that payment onto the next debt. Do not spend it.</li>'+
+      '<li>Update your balances once a month and re-run the plan. Use the monthly check-in email, or come back to the planner.</li>'+
+      '<li>If a 0% deal ends, or a rate changes, re-run the plan. The dates will move.</li>'+
+      '<li>If you cannot afford the minimums, get free, confidential advice before you miss a payment.</li></ol>'+
+      '<h2>Where to get help</h2>'+PD_HELP+PD_LIMITS+'</section>';
+    return h;
+  }
+  function pdStop(){
+    var s=stopInfo;
+    return '<div class="pd-box pd-warn"><h2>A payoff plan won\'t work at this monthly amount</h2><p>'+esc(s.gap)+'</p>'+
+      '<p>This is exactly when free debt advice helps most. An adviser can contact lenders for you, ask them to freeze interest, and explain options such as Breathing Space, a debt management plan or a debt relief order. Get in touch before you miss payments.</p>'+
+      '<h3>Where to get help</h3>'+PD_HELP+'<p>Avoid companies that charge fees for debt help. Free services offer the same solutions.</p></div>'+
+      pdPriority()+
+      '<div class="pd-box"><h2>Summary</h2><table class="pd-kv">'+
+      pdRow('Total debt',GBP.format(sum(s.debts.map(function(d){return d.balance;}))))+
+      pdRow('Number of debts',s.debts.length)+
+      pdRow('Monthly amount you entered',GBP2.format(s.budget))+
+      pdRow('Minimum payments in total',GBP2.format(s.mins))+'</table></div>'+
+      '<h2>Your debts</h2><table class="pd-t"><thead><tr><th>Debt</th><th>Balance</th><th>APR</th><th>Minimum a month</th></tr></thead><tbody>'+
+      pdDebtRows(s.debts).map(function(r){return r+'</tr>';}).join('')+'</tbody></table>'+PD_LIMITS;
+  }
   function renderPrint(){
-    if(!lastPlan||!lastRuns) return;
-    var run=lastRuns[currentMethod], name=currentMethod==='snowball'?'Snowball (smallest balance first)':'Avalanche (highest APR first)';
-    var rows=lastPlan.debts.map(function(d){return '<tr><td>'+esc(d.name)+'</td><td>'+GBP2.format(d.balance)+'</td><td>'+d.apr+'%</td><td>'+GBP2.format(d.min)+'</td></tr>';}).join('');
-    $('printSummary').innerHTML='<h2>My debt payoff plan</h2>'+
-      '<p class="ps-p">Made on '+longDate(new Date())+' with the UK Debt Watch debt payoff planner: ukdebtwatch.co.uk/debt-planner/</p>'+
-      '<table class="ps-t"><thead><tr><th>Debt</th><th>Balance</th><th>APR</th><th>Minimum / month</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-      '<p class="ps-p">Paying '+GBP2.format(lastPlan.budget)+' a month. Method shown: '+name+'. '+(run.done?'Debt-free by '+dateOf(run.months)+', total interest '+GBP.format(run.totalInt)+'.':'')+'</p>'+
-      '<p class="ps-p">A guide, not advice. It assumes rates and minimums stay the same and no new borrowing. Free, confidential debt advice: StepChange 0800 138 1111, National Debtline 0808 808 4000, Citizens Advice, MoneyHelper.</p>';
+    var el=$('printDoc'); if(!el) return false;
+    if(stopInfo){ el.innerHTML=pdShell(pdStop()); return true; }
+    if(!lastPlan||!lastRuns) return false;
+    el.innerHTML=pdShell(pdPlan()); return true;
+  }
+  function printPlan(outcome){
+    if(!renderPrint()) return;
+    var d=new Date();
+    document.title='uk-debt-watch-plan-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    var back=function(){ document.title=PAGE_TITLE; window.removeEventListener('afterprint',back); };
+    window.addEventListener('afterprint',back);
+    track('planner_pdf',outcome?{outcome:outcome}:{});
+    setTimeout(function(){ window.print(); },50);
   }
   $('pdfBtn').addEventListener('click',function(){
-    renderPrint();
-    var det=document.querySelector('#timelineBox details'), was=det&&det.open; if(det) det.open=true;
-    msg('In the print window, choose "Save as PDF" as the printer.');
-    track('planner_pdf');
-    setTimeout(function(){ window.print(); if(det&&!was) det.open=false; },50);
+    msg('In the print window, choose "Save as PDF" as the printer. The PDF is made on this device. UK Debt Watch does not get a copy.');
+    printPlan();
   });
 
   function icsDate(d){ return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'); }
